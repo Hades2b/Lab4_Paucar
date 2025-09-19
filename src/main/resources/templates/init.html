@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Laberinto</title>
+</head>
+<body>
+
+
+    <h1>El Juego del Laberinto</h1>
+
+
+    <button >Subir Laberinto</button>
+
+
+    <form id="myForm" method="post" th:action="@{/fostena/laberinto}">
+        <label>
+            <textarea name="config" required></textarea>
+
+
+        </label>
+
+        <button type="submit" class="btn">Iniciar el juego</button>
+
+    </form>
+
+    <div>
+
+    </div>
+
+</body>
+</html>

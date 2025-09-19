@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Laberinto</title>
+</head>
+<body>
+
+<div class="api-card" th:each="casilla : ${casillas}">
+    <div class="api-header">
+        <div>
+            <h3 class="api-title" th:text="${api.nombre}">Nombre API</h3>
+            <!-- Ejemplo: mostrar estado según dominio o tag -->
+            <span class="api-status status-production"
+                  th:text="${api.dominio}">Producción</span>
+        </div>
+        <i class="fas fa-user-circle" style="font-size: 1.5rem; color: #4299e1;"></i>
+    </div>
+
+    <div class="api-meta">
+            <span class="meta-item">
+                <i class="fas fa-code-branch"></i>
+                <span th:text="${api.versionesApi != null and !api.versionesApi.isEmpty()? api.versionesApi.get(0).version : 'Sin versión'}"></span>
+            </span>
+        <span class="meta-item">
+                <i class="fas fa-bolt"></i>
+            <!-- Ejemplo: uptime fijo o calculado -->
+                98% uptime
+            </span>
+    </div>
+
+
+    <div class="api-actions">
+        <a th:href="@{'/apis/' + ${api.idApi} + '/docs'}" class="btn-api btn-primary">
+            <i class="fas fa-book"></i> Documentación
+        </a>
+        <a th:href="@{'/apis/' + ${api.idApi} + '/test'}" class="btn-api btn-outline">
+            <i class="fas fa-play"></i> Probar
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
